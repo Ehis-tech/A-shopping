@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://kit.fontawesome.com/0afba3624a.js" crossorigin="anonymous"></script>
+ <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+<title>Shopping Website</title>
+<style>
+      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    padding: 0;
+    margin:0;
+    box-sizing: border-box;
+}
+
+:root {
+    --animate-speed:1s;
+}
+
+a {
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+ul li {
+    list-style: none;
+}
+
+html,
+body {
+    scroll-behavior: smooth; 
+    font-family: "DM Sans", sans-serif;  
+    width: 100%;
+    overflow-x: hidden;
+}
+
+button:hover {
+     opacity: 0.8;
+     cursor: pointer;
+     transition: 0.4s;
+}
+
+.section-p1 {
+    padding: 2.5rem 5rem;
+}
+
+.section-m1 {
+    margin: 2.5rem 0;
+}
+
+#header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5rem;
+    background: #E3E6F3;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#header .logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+#navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px;
+}
+
+#navbar li {
+    padding: 0 1.2rem;
+    list-style: none;
+    position: relative;
+}
+
+#navbar li a {
+    text-decoration: none;
+    color:#1a1a1a ;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+#navbar li a:hover,
+#navbar li a.active {
+    color: #088178;
+    cursor: pointer;
+}
+
+#navbar li a.active::after,
+#navbar li a:hover::after {
+   content: '';
+   width: 30%;
+   height: 2px;
+   background: #088178;
+   position: absolute;
+   bottom: -4px;
+   left: 20px;
+}
+
+#mobile {
+    display:none;
+    align-items: center;
+}
+
+#mobile i {
+    color: #1a1a1a;
+    font-size: 24px;
+    padding-left: 20px;
+} 
+
+#mobile a {
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+#close {
+    display: none;
+}
+
+#cart-icon-desktop {
+    position:relative;
+    display: flex;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+}
+
+#cart-icon-mobile {
+    position:relative;
+    display: flex;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+}
+
+.cart {
+    margin: 30px;
+    width: 60%;
+    height: 100%;
+    background: #fff;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    padding: 65px;
+    z-index: 10;
+    transition: 0.5s;
+    justify-self: center;
+    align-items: center;
+}
+
+.cart-title {
+    text-align: center;
+    font-size: 30px;
+}
+
+.cart-box {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.cart-box img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    margin-right: 20px;
+    border-radius: 6px;
+    background-color: #E3E6F3;
+    padding: 6px;
+}
+
+.cart-detail {
+    display: grid;
+    gap: 8px;
+    margin-right: auto;
+}
+
+.cart-product-title {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.cart-price {
+    font-weight: 500;
+}
+
+.cart-quantity {
+    display: flex;
+    width: 55px;
+    border: 1px solid #999;
+    border-radius: 6px;
+}
+
+.cart-quantity button {
+    width: 40%;
+    cursor: pointer;
+    font-size: 20px;
+    border: none;
+}
+
+.cart-quantity button:hover {
+     background-color: #fff;
+     color: #1a1a1a;
+}
+
+.cart-quantity .number {
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    width: 40%;
+    border-left: 1px solid #999;
+    border-right: 1px solid #999;
+    cursor: default;
+}
+
+.cart-remove {
+    cursor: pointer;
+    font-size: 25px;
+    margin-left: 30px;
+}
+
+.total {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    border-top: 1px solid #333;
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.total-price {
+    margin-left: 10px;
+    font-weight: 600;
+}
+
+.btn-buy {
+    display: block;
+    padding: 10px 30px;
+    background: #088178;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    color: #fff;
+    margin: 20px auto 0;
+    cursor: pointer;
+}
+
+#cart-close {
+    position:absolute;
+    top: 20px;
+    right: 15px;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+#page-header {
+    background-image:url("./img/pexels-mbanov-4753693.jpg");
+    height: 40vh;
+    width: 100%;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column; 
+    padding: 0.7rem;  
+}
+
+#page-header h1 {
+     font-size: 2.8rem;
+     color: #fff;
+}
+#page-header h2 {
+     font-size: 2rem;
+     color: #fff;
+}
+
+#Purchase {
+    justify-self: center;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #e1e1e1;
+    width: 80%;
+    height: 250px;
+}
+
+#Purchase .purchase-box h1 {
+    font-size: 1.2rem;
+    line-height: 1.2rem;
+}
+
+#Purchase .purchase-box span {
+    color: #088178;
+    font-size: 1.8rem;
+}
+
+#Purchase p {
+    font-size: 1.2rem;
+    color: #222;
+    line-height: 1.3rem;
+    margin-top: 30px;
+}
+
+#Accept {
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.address-box .ad-btn {
+    padding:10px;
+    height: 40px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background-color: #088178;
+    border-radius: 4px;
+    cursor: default;
+    border: none;
+}
+
+.confirm-box .c-btn {
+    margin-top: 30px;
+    padding:15px 30px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background-color: #088178;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+    border-top-right-radius: 1rem;
+    border-bottom-left-radius: 1rem;
+}
+
+#Accept .address-box {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.address-box input {
+    width: 100%;
+    padding: 12px 15px;
+    outline: none;
+    margin-bottom: 20px;
+    border: 1px solid #e1e1e1;
+}
+
+.confirm-box p {
+    font-size: 1.2rem;
+    color: #222;
+    line-height: 1.3rem;
+    margin-top: 30px;
+}
+
+#ftr {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background-color: #E3E6F3;
+}
+
+ #ftr .col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+#ftr .col .ftr-txt {
+     font-size: 1.2rem;
+     color: #222;
+     font-weight: 600;
+}
+
+#ftr .col .ftr-p {
+     font-size: 0.9rem;
+     color: #222;
+     opacity: 0.8;
+     margin: 0 0 8px 0;
+}
+
+.col .logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.col a {
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: #222;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.col a:hover {
+    padding-left: 8px;
+    color: #088178;
+}
+
+.col .follow {
+    margin-top: 20px;
+}
+
+.col .follow i {
+    color: #465b52;
+    padding-right: 4px;
+    cursor: pointer;
+}
+
+.col .follow i:hover {
+    color: #088178;
+    cursor: pointer;
+}
+
+#ftr .install .row {
+   display: flex;
+   gap: 0.8rem;
+}
+
+#ftr .install .row2 {
+   display: flex;
+   gap: 0.8rem;
+}
+
+#ftr .install .row img {
+    border: 1px solid #088178;
+    border-radius: 6px;
+    margin: 10px 0 15px 0;
+    width: 6.2rem;
+    height: 3rem;
+}
+
+#ftr .install .row2 img {
+    border-radius: 6px;
+    width: 3.5rem;
+    height: 2.7rem;
+}
+
+footer {
+    justify-content: center;
+    background-color: #088178;
+    height: 3rem;
+}
+
+footer .copyright {
+     text-align: center;
+     font-size: 0.9rem;
+     color: #fff; 
+}
+
+@media (max-width: 799px) {
+
+    .section-p1 {
+        padding: 2.5rem 2.5rem;
+    }
+
+    #navbar {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        position: fixed;
+        top: 0;
+        right: -300px;
+        height: 100vh;
+        width: 300px;
+        background-color: #E3E6F3;
+        box-shadow: 0px 40px 60px rgba(0, 0, 0, 0.1);
+        z-index: 2;
+        padding: 80px 0 0 10px;
+        transition: 0.3s;
+    }
+
+    #navbar.active {
+        right: 0px;
+    }
+
+    #navbar li {
+        margin-bottom: 25px;
+    }
+
+    #mobile {
+        display: flex;
+        align-items: center;
+    }
+
+    #close {
+        display: initial;
+        position: absolute;
+        top: 30px;
+        left: 30px;
+        color: #222;
+        font-size: 24px;
+    }
+
+    #m-cart {
+        display: none;
+    } 
+
+    #cart-icon-desktop .cart-item-count {
+        display: none;
+    }
+
+    #cart-icon-mobile {
+        position: relative;
+    }
+
+    #cart-icon-mobile .cart-item-count {
+        top: -5px;
+        right: -8px;
+        visibility: visible;
+    }
+
+
+
+
+
+
+    #hero {
+    height: 70vh;
+    padding: 0 80px;
+    background-position: top 30% right 30%;
+
+    }
+
+    #feature {
+        justify-content: center;
+    }
+
+    #feature .fe-box {
+        margin: 0.9rem 0.9rem;
+    }
+
+    #shop .product-content {
+        justify-content: center;
+    }
+
+    .product-content .product-box {
+        margin: 0.9rem;
+    }
+
+
+    #sm-banner .banner-box,
+    #sm-banner .banner-box2 {
+        min-width: 100%;
+        height: 30vh;
+    }
+
+    #banner3 {
+        padding: 0 40px;
+    
+    }
+
+    #banner3 .banner-box,
+    #banner3 .banner-box2,
+    #banner3 .banner-box3 {
+        width: 28px;
+    }
+
+    /*CONTACT*/
+    #form-details {
+        padding: 40px;
+    }
+
+    #form-details form {
+        width: 50%;
+    }
+
+}
+
+@media (max-width: 477px) {
+    #header {
+        padding: 10px 30px;
+    }
+
+    #hero {
+        padding: 0 20px;
+        background-position: 55%;
+    }
+
+    #hero h2,
+    #hero h3 {
+        font-size: 2rem;
+        line-height: 1.8rem;
+    }
+
+    #hero button {
+        margin-top: 1rem;
+    }
+
+    .section-p1 {
+        padding: 20px;
+    }
+
+    #feature {
+        gap:2rem;
+    }
+
+    #feature .fe-box {
+        width: 155px;
+        margin: 15px 0 15px 0;
+    }
+
+    #shop h1 {
+     font-size: 2.3rem;
+   }
+
+    #shop .product-box {
+        width: 100%;
+    }
+
+    #banner3 {
+        padding: 1.25rem;
+    }
+
+    #banner3 .banner-box,
+    #banner3 .banner-box2,
+    #banner3 .banner-box3 {
+        width: 100%;
+    }
+
+    /*sproduct*/
+    #prodetails {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #prodetails .single-pro-image {
+        width: 100%; 
+        margin-right: 0px;
+   }
+
+   #prodetails .single-pro-details {
+    width: 100%;
+   }
+
+   /*About*/
+
+   #about-head {
+    flex-direction: column;
+   }
+
+   #about-app .video {
+    width: 100%;
+   }
+
+   /*contact*/
+   #contact-details {
+    flex-direction: column;
+   }
+
+   #contact-details .details {
+    width: 100%;
+    margin-bottom: 30px;
+   }
+
+   #contact-details .map {
+    width: 100%;
+   }
+
+   #form-details {
+    margin: 10px;
+    padding: 30px 10px;
+    flex-wrap: wrap;
+   }
+
+   #form-details form {
+    width: 100%;
+    margin-bottom: 30px;
+   }
+
+
+       
+
+}
+
+@media (max-width: 1200px) {
+      #sm-banner .banner-box,
+      #sm-banner .banner-box2 {
+        min-width: 100%;
+        height: 30vh;
+    }
+
+     #banner3 .banner-box,
+     #banner3 .banner-box2,
+     #banner3 .banner-box3 {
+        width: 100%;
+    }
+
+
+}
+</style>
+</head>
+<body>
+
+<section id="header">
+    <a href="index.html"><img src="./img/AishatLogo3.jpeg" class="logo" alt=""></a>
+
+    <div>
+        <ul id="navbar">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="">Login</a></li>
+             <li>
+                  <div id="cart-icon-desktop">
+                        <i id="m-cart" class="fa-solid fa-cart-shopping"></i>
+                        
+                    </div>
+           </li>
+            <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+            
+        </ul>
+    </div>
+
+    <div id="mobile">
+     <div id="cart-icon-mobile">
+        <i class="active" class="fa-solid fa-cart-shopping"></i>
+    </div>
+        <i id="bar" class="fa-solid fa-bars"></i>
+   </div> 
+
+</section>
+
+<section id="page-header">
+    <h1>Your Items Are Ready!</h1>
+    <h2>Buy Now</h2>
+</section>
+
+<div class="cart">
+    <h2 class="cart-title">Your Cart</h2>
+    <div class="cart-content">
+     <!---   <div class="cart-box">
+            <img src="./img/hoodie 8.jpeg" class="cart-img">
+            <div class="cart-detail">
+                <h2 class="cart-product-title">Men's Hoodie</h2>
+                <span class="cart-price">N100</span>
+                <div class="cart-quantity">
+                    <button id="decrement">-</button>
+                    <span class="number">1</span>
+                    <button id="increment">+</button>
+                </div>
+            </div>
+            <i class="fa-solid fa-trash-can cart-remove"></i>
+        </div>  -->
+    </div>
+    <div class="total">
+        <div class="total-title">Total</div>
+        <div class="total-price">N0</div>
+    </div>
+    
+</div>
+
+<section id="Purchase" class="section-p1">
+    <div class="purchase-box">
+    <h1><span>Account number:</span> 8028450324</h1>
+    <h1><span>Account name:</span> Akhimien Ehidiamen Samuel</h1>
+    <h1><span>Bank name:</span> Opay</h1>
+
+    <p>After you have made the transfer to the account details above kindly send a reciept to the whatsapp number below
+       and your order would be brought to the address you have provided. <strong>whatsapp number: 08028450324</strong> </p>
+    </div>
+   
+
+</section>
+
+<section id="Accept" class="section-p1">
+    <div class="address-box">
+        <button class="ad-btn">Address:</button>
+         <input type="text" placeholder="Your Address">
+    </div>
+
+    <div class="confirm-box">
+        <p>Note that clicking confirm means that you have made the transfer for the items and sent the reciept
+           to the whatsapp number and you want the good to be brought to your address. You will recieve a mail
+           after your payment is confirmed then you can track your order </p>
+
+           <button class="c-btn">Confirm</button>
+    </div>
+
+</section>
+
+
+
+
+
+
+
+<section id="ftr" class="section-p1">
+    <div class="col">
+        <img src="./img/AishatLogo3.jpeg" class="logo" alt="">
+        <h6 class="ftr-txt">Contact</h6>
+        <p class="ftr-p"><strong>Address:</strong>NO 3, Ojodu Begger, Denro street, Lagos State</p>
+        <p class="ftr-p"><strong>Phone:</strong>+234 8028450324</p>
+        <p class="ftr-p"><strong>Hours:</strong>10:00 - 18:00, Mon- Sat</p>
+
+        <div class="follow">
+            <h6 class="ftr-txt">Follow Us</h6>
+            <div class="icon">
+                    <a onclick="location.href=' https://www.facebook.com/InterswitchGroup/'"><i class="fa-brands fa-facebook"></i></a>
+                    <a onclick="location.href=' https://www.instagram.com/interswitchgroup/?hl=en'"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a onclick="location.href=' https://www.youtube.com/user/Interswitch'"><i class="fa-brands fa-youtube"></i></a>
+                    <a onclick="location.href=' https://www.youtube.com/user/Interswitch'"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+         <h6 class="ftr-txt">About</h6>
+        <a href="about.html">About Us</a>
+        <a href="track.html">Delivery Information</a>
+        <a href="terms&conditions.html">Terms & Conditions</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+
+    <div class="col">
+       <h6 class="ftr-txt">My Account</h6>
+        <a href="login.html">Sign In</a>
+        <a href="cart.html">View Cart</a>
+        <a href="cart.html">My Wishlist</a>
+        <a href="track.html">Track My Order</a>
+        <a href="contact.html">Help</a>
+    </div>
+
+    <div class="col install">
+        <h6 class="ftr-txt">Install App</h6>
+        <p class="ftr-p">From App Store or Google Play</p>
+        <div class="row">
+            <img src="./img/Appstore-icon.png" alt="">
+            <img src="./img/Googleplay-icon.png" alt="">
+        </div>
+        <p class="ftr-p">Secured Payment Gateways</p>
+        <div class="row2">
+            <img src="./img/mastercard.png"  alt="">
+            <img src="./img/visacard.png"    alt="">  
+            <img src="./img/vervecard.png"   alt="">  
+        </div>
+    </div>
+</section>
+
+<footer class="section-p1">
+     <div class="copyright">
+        <p class="ftr-p">&copy; copyright 2025. All rights reserved </p>
+    </div>
+</footer>
+
+
+ <script src="app.js"></script>    
+</body>
+</html>

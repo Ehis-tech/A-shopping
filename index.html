@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://kit.fontawesome.com/0afba3624a.js" crossorigin="anonymous"></script>
+ <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="mediaqueries.css" />
+<title>Shopping Website</title>
+</head>
+<body>
+
+<section id="header">
+    <a href="index.html"><img src="./img/AishatLogo3.jpeg" class="logo" alt=""></a>
+
+    <div>
+        <ul id="navbar">
+            <li><a class="active" href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="">Login</a></li>
+             <li>
+                  <div id="cart-icon-desktop">
+                        <i id="m-cart" class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-item-count"></span>
+                    </div>
+        </li>
+            <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+            
+        </ul>
+    </div>
+
+   <div id="mobile">
+     <div id="cart-icon-mobile">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-item-count"></span>
+    </div>
+        <i id="bar" class="fa-solid fa-bars"></i>
+   </div> 
+   
+</section>
+
+<section id="hero">
+    <h1>Welcome To Aishat Collections</h1>
+    <h2>Super Value deals</h2>
+    <h3>Save more with coupons & up to 70% off</h3>
+    <button class="btn">Shop Now</button>
+</section>
+
+<section id="feature" class=".section-p1">
+    <div class="fe-box">
+     <i class="fa-solid fa-truck-fast fa-2x"></i>
+        <h4>Free Shipping</h4>
+    </div>
+    <div class="fe-box">
+     <i class="fa-solid fa-cubes fa-2x"></i>
+        <h4>Online Order</h4>
+    </div>
+    <div class="fe-box">
+     <i class="fa-solid fa-piggy-bank fa-2x"></i>
+        <h4>Save Money</h4>
+    </div>
+    <div class="fe-box">
+     <i class="fa-solid fa-rectangle-ad fa-2x"></i>
+        <h4>Promotions</h4>
+    </div>
+    <div class="fe-box">
+     <i class="fa-solid fa-headset  fa-2x"></i>
+        <h4>24/7 support</h4>
+    </div>
+    <div class="fe-box">
+     <i class="fa-solid fa-thumbs-up fa-2x"></i>
+        <h4>100% Quality</h4>
+    </div>
+</section>
+
+<div class="cart">
+    <h2 class="cart-title">Your Cart</h2>
+    <div class="cart-content">
+     <!---   <div class="cart-box">
+            <img src="./img/hoodie 8.jpeg" class="cart-img">
+            <div class="cart-detail">
+                <h2 class="cart-product-title">Men's Hoodie</h2>
+                <span class="cart-price">N100</span>
+                <div class="cart-quantity">
+                    <button id="decrement">-</button>
+                    <span class="number">1</span>
+                    <button id="increment">+</button>
+                </div>
+            </div>
+            <i class="fa-solid fa-trash-can cart-remove"></i>
+        </div>  -->
+    </div>
+    <div class="total">
+        <div class="total-title">Total</div>
+        <div class="total-price">N0</div>
+    </div>
+   <a href="cart.html" class="btn-buy">Buy Now </a>
+    <i class="fa-solid fa-xmark" id="cart-close"></i>
+</div>
+
+<section id="shop" class="section-p1">
+    <h1 class="section-title">Featured Products</h1>
+    <p>Summer wears to keep comfort and style</p>
+    <div class="product-content">
+        <div class="product-box">
+               <div class="img-box">
+                    <img src="./img/shirt 2.jpeg" alt="">
+            </div>
+            <h2 class="product-title">Men's T-shirt 1</h2>
+            <div class="price-and-cart">
+                <span class="price">N14300</span>
+                  <i class="fa-solid fa-cart-shopping add-cart"></i>
+            </div>
+        </div>
+
+         <div class="product-box">
+               <div class="img-box">
+                    <img src="./img/shirt 3.jpeg" alt="">
+            </div>
+            <h2 class="product-title">Men's T-shirt 2</h2>
+            <div class="price-and-cart">
+                <span class="price">N15300</span>
+                  <i class="fa-solid fa-cart-shopping add-cart"></i>
+            </div>
+        </div>
+
+         <div class="product-box">
+               <div class="img-box">
+                    <img src="./img/shirt 4.jpeg" alt="">
+            </div>
+            <h2 class="product-title">Men's T-shirt 3</h2>
+            <div class="price-and-cart">
+                <span class="price">N16300</span>
+                  <i class="fa-solid fa-cart-shopping add-cart"></i>
+            </div>
+        </div>
+
+         <div class="product-box">
+               <div class="img-box">
+                    <img src="./img/shirt 5.jpeg" alt="">
+            </div>
+            <h2 class="product-title">Men's T-shirt 4</h2>
+            <div class="price-and-cart">
+                <span class="price">N14300</span>
+                  <i class="fa-solid fa-cart-shopping add-cart"></i>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+<section id="banner" class=".section-m1">
+    <h4 class="banner-header"> Amazing Deals</h4>
+    <h5 class="banner-header2">Up to <span>70% off</span> - All T-Shirts And Products</h5>
+    <button>Explore More</button>
+</section>
+
+<section id="shop" class="section-p1">
+    <h1 class="section-title">New Arrivals</h1>
+     <p>Women's wears to keep comfort and style</p>
+    <div class="product-content">
+        <div class="product-box">
+               <div class="img-box">
+                    <img src="./img/trouser 1.jpeg" alt="">
+            </div>
+            <h2 class="product-title">Women's Trouser 1</h2>
+            <div class="price-and-cart">
+                <span class="price">N14300</span>
+                  <i class="fa-solid fa-cart-shopping add-cart"></i>
+            </div>
+        </div>
+
+         <div class="product-box">
+               <div class="img-box">
+                    <img src="./img/trouser 3.jpeg" alt="">
+            </div>
+            <h2 class="product-title">Women's Trouser 2</h2>
+            <div class="price-and-cart">
+                <span class="price">N15300</span>
+                  <i class="fa-solid fa-cart-shopping add-cart"></i>
+            </div>
+        </div>
+
+         <div class="product-box">
+               <div class="img-box">
+                    <img src="./img/trouser 4.jpeg" alt="">
+            </div>
+            <h2 class="product-title">Women's Trouser 3</h2>
+            <div class="price-and-cart">
+                <span class="price">N16300</span>
+                  <i class="fa-solid fa-cart-shopping add-cart"></i>
+            </div>
+        </div>
+
+         <div class="product-box">
+               <div class="img-box">
+                    <img src="./img/trouser 8.jpeg" alt="">
+            </div>
+            <h2 class="product-title">Women's Trouser 4</h2>
+            <div class="price-and-cart">
+                <span class="price">N14300</span>
+                  <i class="fa-solid fa-cart-shopping add-cart"></i>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="sm-banner" class="section-p1">
+    <div class="banner-box">
+        <h4 class="box-text1">Crazy deals</h4>
+        <h5 class="box-text2">Buy 1 get 1 Free</h5>
+        <span>The best classic dress is on sale</span>
+        <button class="transparent">Learn More</button>
+    </div>
+    <div class="banner-box2">
+        <h4 class="box-text1">Crazy deals</h4>
+        <h5 class="box-text2">Buy 1 get 1 Free</h5>
+        <span>The best classic dress is on sale</span>
+        <button class="transparent">Learn More</button>
+    </div>
+</section>
+
+<section id="banner3">
+    <div class="banner-box">
+        <h4 class="box-note1">SEASONAL SALE</h4>
+        <h5 class="box-note2">Winter collection -50% OFF</h5>
+    </div>
+    <div class="banner-box2">
+        <h4 class="box-note1">NEW FOOTWEAR COLLECTION</h4>
+        <h5 class="box-note2">Spring/Summer 2025</h5>
+    </div>
+    <div class="banner-box3">
+        <h4 class="box-note1">T-SHIRTS</h4>
+        <h5 class="box-note2">Trending Fashion</h5>
+    </div>
+</section>
+
+<section id="ftr" class="section-p1">
+    <div class="col">
+        <img src="./img/AishatLogo3.jpeg" class="logo" alt="">
+        <h6 class="ftr-txt">Contact</h6>
+        <p class="ftr-p"><strong>Address:</strong>NO 3, Ojodu Begger, Denro street, Lagos State</p>
+        <p class="ftr-p"><strong>Phone:</strong>+234 8028450324</p>
+        <p class="ftr-p"><strong>Hours:</strong>10:00 - 18:00, Mon- Sat</p>
+
+        <div class="follow">
+            <h6 class="ftr-txt">Follow Us</h6>
+            <div class="icon">
+                    <a onclick="location.href=' https://www.facebook.com/InterswitchGroup/'"><i class="fa-brands fa-facebook"></i></a>
+                    <a onclick="location.href=' https://www.instagram.com/interswitchgroup/?hl=en'"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a onclick="location.href=' https://www.youtube.com/user/Interswitch'"><i class="fa-brands fa-youtube"></i></a>
+                    <a onclick="location.href=' https://www.youtube.com/user/Interswitch'"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <h6 class="ftr-txt">About</h6>
+        <a href="about.html">About Us</a>
+        <a href="track.html">Delivery Information</a>
+        <a href="terms&conditions.html">Terms & Conditions</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+
+    <div class="col">
+        <h6 class="ftr-txt">My Account</h6>
+        <a href="login.html">Sign In</a>
+        <a href="cart.html">View Cart</a>
+        <a href="cart.html">My Wishlist</a>
+        <a href="track.html">Track My Order</a>
+        <a href="contact.html">Help</a>
+    </div>
+
+    <div class="col install">
+        <h6 class="ftr-txt">Install App</h6>
+        <p class="ftr-p">From App Store or Google Play</p>
+        <div class="row">
+            <img src="./img/Appstore-icon.png" alt="">
+            <img src="./img/Googleplay-icon.png" alt="">
+        </div>
+        <p class="ftr-p">Secured Payment Gateways</p>
+        <div class="row2">
+            <img src="./img/mastercard.png"  alt="">
+            <img src="./img/visacard.png"    alt="">  
+            <img src="./img/vervecard.png"   alt="">  
+        </div>
+    </div>
+</section>
+
+<footer class="section-p1">
+     <div class="copyright">
+        <p class="ftr-p">&copy; copyright 2025. All rights reserved </p>
+    </div>
+</footer>
+
+
+ <script src="app.js"></script>    
+</body>
+</html>

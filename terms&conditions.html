@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://kit.fontawesome.com/0afba3624a.js" crossorigin="anonymous"></script>
+ <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="mediaqueries.css" />
+<title>Shopping Website</title>
+</head>
+<body>
+
+<section id="header">
+    <a href="index.html"><img src="./img/AishatLogo3.jpeg" class="logo" alt=""></a>
+
+    <div>
+        <ul id="navbar">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a class="active" href="contact.html">Contact</a></li>
+            <li><a href="">Login</a></li>
+             <li>
+                  <div id="cart-icon-desktop">
+                        <i id="m-cart" class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-item-count"></span>
+                    </div>
+           </li>
+            <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+            
+        </ul>
+    </div>
+
+    <div id="mobile">
+     <div id="cart-icon-mobile">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-item-count"></span>
+    </div>
+        <i id="bar" class="fa-solid fa-bars"></i>
+   </div> 
+
+</section>
+
+<div class="cart">
+    <h2 class="cart-title">Your Cart</h2>
+    <div class="cart-content">
+     <!---   <div class="cart-box">
+            <img src="./img/hoodie 8.jpeg" class="cart-img">
+            <div class="cart-detail">
+                <h2 class="cart-product-title">Men's Hoodie</h2>
+                <span class="cart-price">N100</span>
+                <div class="cart-quantity">
+                    <button id="decrement">-</button>
+                    <span class="number">1</span>
+                    <button id="increment">+</button>
+                </div>
+            </div>
+            <i class="fa-solid fa-trash-can cart-remove"></i>
+        </div>  -->
+    </div>
+    <div class="total">
+        <div class="total-title">Total</div>
+        <div class="total-price">N0</div>
+    </div>
+    <a href="cart.html" class="btn-buy">Buy Now </a>
+    <i class="fa-solid fa-xmark" id="cart-close"></i>
+</div>
+
+<section id="page-header">
+    <h1>#Here is a list of our Terms and Conditions</h1>
+    <h2>Read Carefully</h2>
+</section>
+
+<section id="terms" class="section-p1">
+    <div class="terms-box">
+
+         <div class="conditions">
+        <h1>[1] In the case that the customer made the wrong selection of items:</h1>
+        <p>If the customer makes the wrong slection of items and has already made purchase the items
+           will be brought to the customer and can not be returned neither can the money be refunded.
+        </p>
+      </div>
+
+        <div class="conditions">
+        <h1>[2] In the case that the customer does not like the selected items upon delivery:</h1>
+        <p>If the customer does not like the items after he/she has recieved them the items can not 
+           be returned neither can the money be refunded.
+        </p>
+      </div>
+
+        <div class="conditions">
+        <h1>[3] In the case that the customer isn't available to claim their delivery at the provided location:</h1>
+        <p>If the customer isn't available to claim their delivery at the provided location a maximum of
+           30 minutes of waiting will be given and after this time is exceeded the items will be returned 
+           and money can be refunded but the cost of transportation will be deducted from the money if refund
+           is requested but if refund isn't requested and additional payment of transportation cost will have to be 
+           made. Our delivery is free but if the above appears to be the situation then the customer will have to pay
+           for delivery.
+        </p>
+      </div>
+
+        <div class="conditions">
+        <h1>[4] In the case that the customer's location is above 1km:</h1>
+        <p>If the customer's location is above 1km an additional delivery fee would have to be paid
+           and can be negotiated also items can not be delivered at night time as from 7:30pm.
+        </p>
+      </div>
+
+    </div>
+     
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+<section id="ftr" class="section-p1">
+    <div class="col">
+        <img src="./img/AishatLogo3.jpeg" class="logo" alt="">
+        <h6 class="ftr-txt">Contact</h6>
+        <p class="ftr-p"><strong>Address:</strong>NO 3, Ojodu Begger, Denro street, Lagos State</p>
+        <p class="ftr-p"><strong>Phone:</strong>+234 8028450324</p>
+        <p class="ftr-p"><strong>Hours:</strong>10:00 - 18:00, Mon- Sat</p>
+
+        <div class="follow">
+            <h6 class="ftr-txt">Follow Us</h6>
+            <div class="icon">
+                    <a onclick="location.href=' https://www.facebook.com/InterswitchGroup/'"><i class="fa-brands fa-facebook"></i></a>
+                    <a onclick="location.href=' https://www.instagram.com/interswitchgroup/?hl=en'"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a onclick="location.href=' https://www.youtube.com/user/Interswitch'"><i class="fa-brands fa-youtube"></i></a>
+                    <a onclick="location.href=' https://www.youtube.com/user/Interswitch'"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+         <h6 class="ftr-txt">About</h6>
+        <a href="about.html">About Us</a>
+        <a href="track.html">Delivery Information</a>
+        <a href="terms&conditions.html">Terms & Conditions</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+
+    <div class="col">
+         <h6 class="ftr-txt">My Account</h6>
+        <a href="login.html">Sign In</a>
+        <a href="cart.html">View Cart</a>
+        <a href="cart.html">My Wishlist</a>
+        <a href="track.html">Track My Order</a>
+        <a href="contact.html">Help</a>
+    </div>
+
+    <div class="col install">
+        <h6 class="ftr-txt">Install App</h6>
+        <p class="ftr-p">From App Store or Google Play</p>
+        <div class="row">
+            <img src="./img/Appstore-icon.png" alt="">
+            <img src="./img/Googleplay-icon.png" alt="">
+        </div>
+        <p class="ftr-p">Secured Payment Gateways</p>
+        <div class="row2">
+            <img src="./img/mastercard.png"  alt="">
+            <img src="./img/visacard.png"    alt="">  
+            <img src="./img/vervecard.png"   alt="">  
+        </div>
+    </div>
+</section>
+
+<footer class="section-p1">
+     <div class="copyright">
+        <p class="ftr-p">&copy; copyright 2025. All rights reserved </p>
+    </div>
+</footer>
+
+
+ <script src="app.js"></script>    
+</body>
+</html>
